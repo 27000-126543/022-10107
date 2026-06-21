@@ -3,15 +3,46 @@ import { projectCategories } from '@/data/projects';
 import { beautyGoals } from '@/data/beautyGoals';
 import { feedbackMessages } from '@/data/questions';
 
+const q1ToCategoryIds: Record<string, string[]> = {
+  skin: ['skin_care', 'injectable'],
+  antiaging: ['injectable', 'skin_care'],
+  features: ['plastic_surgery', 'injectable'],
+  body: ['body_shaping', 'plastic_surgery'],
+  unknown: ['skin_care']
+};
+
+const q1ToGoalIds: Record<string, string[]> = {
+  skin: ['whitening', 'acne', 'hydration', 'sensitive', 'pore'],
+  antiaging: ['rejuvenation', 'hydration', 'face_contour'],
+  features: ['nose', 'eyes', 'face_contour'],
+  body: ['body_slim', 'breast'],
+  unknown: []
+};
+
 export function analyzeConsultation(data: ConsultationData): ConsultationResult {
   const suggestedCategories: ProjectCategory[] = [];
   const doctorJudgementItems: string[] = [];
   const precautions: string[] = [];
 
-  const primaryGoal = data.beautyGoals[0] || data.answers['q1'] as string;
+  const q1Answer = data.answers['q1'] as string;
+  const addedCategoryIds = new Set<string>();
 
-  if (primaryGoal) {
-    const goal = beautyGoals.find(g => g.id === primaryGoal);
+  if (q1Answer && q1ToCategoryIds[q1Answer]) {
+    q1ToCategoryIds[q1Answer].forEach(catId => {
+      const cat = projectCategories.find(c => c.id === catId);
+      if (cat && !addedCategoryIds.has(cat.id)) {
+        suggestedCategories.push(cat);
+        addedCategoryIds.add(cat.id);
+      }
+    });
+  }
+
+  const goalIds = data.beautyGoals.length > 0
+    ? data.beautyGoals
+    : (q1Answer ? (q1ToGoalIds[q1Answer] || []) : []);
+
+  goalIds.forEach(goalId => {
+    const goal = beautyGoals.find(g => g.id === goalId);
     if (goal) {
       projectCategories.forEach(cat => {
         const hasMatch = goal.relatedProjects.some(proj =>
@@ -20,14 +51,14 @@ export function analyzeConsultation(data: ConsultationData): ConsultationResult 
             goal.title.includes(concern) || goal.description.includes(concern)
           )
         );
-        if (hasMatch && !suggestedCategories.find(c => c.id === cat.id)) {
+        if (hasMatch && !addedCategoryIds.has(cat.id)) {
           suggestedCategories.push(cat);
+          addedCategoryIds.add(cat.id);
         }
       });
     }
-  }
+  });
 
-  const q1Answer = data.answers['q1'] as string;
   if (q1Answer && feedbackMessages[q1Answer]) {
     const feedback = feedbackMessages[q1Answer];
     if (feedback.type === 'warning') {

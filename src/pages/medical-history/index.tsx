@@ -19,7 +19,7 @@ const MedicalHistoryPage: React.FC = () => {
   const quickDiseases = ['高血压', '糖尿病', '心脏病', '肝病', '肾病', '甲状腺疾病'];
 
   const toggleQuickItem = (
-    type: 'medications' | 'allergies' | 'chronicDiseases',
+    type: 'recentMedications' | 'allergies' | 'chronicDiseases',
     value: string
   ) => {
     const current = state.medicalHistory[type] as string[];
@@ -36,7 +36,7 @@ const MedicalHistoryPage: React.FC = () => {
   };
 
   const addItem = (
-    type: 'medications' | 'recentSurgeries' | 'allergies' | 'chronicDiseases',
+    type: 'recentMedications' | 'recentSurgeries' | 'allergies' | 'chronicDiseases',
     value: string,
     inputSetter: React.Dispatch<React.SetStateAction<string>>
   ) => {
@@ -57,7 +57,7 @@ const MedicalHistoryPage: React.FC = () => {
   };
 
   const removeItem = (
-    type: 'medications' | 'recentSurgeries' | 'allergies' | 'chronicDiseases',
+    type: 'recentMedications' | 'recentSurgeries' | 'allergies' | 'chronicDiseases',
     value: string
   ) => {
     const current = state.medicalHistory[type] as string[];
@@ -74,7 +74,7 @@ const MedicalHistoryPage: React.FC = () => {
   };
 
   const renderAddedItems = (
-    type: 'medications' | 'recentSurgeries' | 'allergies' | 'chronicDiseases'
+    type: 'recentMedications' | 'recentSurgeries' | 'allergies' | 'chronicDiseases'
   ) => {
     const items = state.medicalHistory[type] as string[];
     if (items.length === 0) return null;
@@ -120,7 +120,7 @@ const MedicalHistoryPage: React.FC = () => {
                   styles.quickTag,
                   state.medicalHistory.recentMedications.includes(med) && styles.quickTagActive
                 )}
-                onClick={() => toggleQuickItem('medications', med)}
+                onClick={() => toggleQuickItem('recentMedications', med)}
               >
                 {med}
               </Button>
@@ -133,16 +133,16 @@ const MedicalHistoryPage: React.FC = () => {
             placeholder='输入药物名称，按回车添加'
             value={medicationInput}
             onInput={e => setMedicationInput(e.detail.value)}
-            onConfirm={() => addItem('medications', medicationInput, setMedicationInput)}
+            onConfirm={() => addItem('recentMedications', medicationInput, setMedicationInput)}
           />
           <Button
             className={classnames(styles.quickTag, styles.quickTagActive)}
-            onClick={() => addItem('medications', medicationInput, setMedicationInput)}
+            onClick={() => addItem('recentMedications', medicationInput, setMedicationInput)}
           >
             + 添加
           </Button>
 
-          {renderAddedItems('medications')}
+          {renderAddedItems('recentMedications')}
         </View>
 
         <View className={styles.section}>

@@ -47,6 +47,27 @@ const ProjectsPage: React.FC = () => {
             <Text className={styles.infoText}>
               根据您填写的信息，以下项目类别可能适合您。但请注意，最终方案需要医生面诊后才能确定。
             </Text>
+            {result.doctorJudgementItems.length > 0 && (
+              <View style={{ marginTop: '16rpx' }}>
+                <Text style={{ fontSize: '26rpx', fontWeight: '600', color: '#E89AB0', display: 'block', marginBottom: '8rpx' }}>
+                  ⚠️ 以下内容需要医生面诊判断：
+                </Text>
+                {result.doctorJudgementItems.slice(0, 3).map((item, i) => (
+                  <Text key={i} style={{ fontSize: '24rpx', color: '#666', display: 'block', lineHeight: '1.6' }}>
+                    • {item}
+                  </Text>
+                ))}
+              </View>
+            )}
+          </View>
+        )}
+
+        {result.suggestedCategories.length === 0 && activeTab === 'suggested' && (
+          <View className={styles.infoBox}>
+            <Text className={styles.infoTitle}>📋 暂无推荐</Text>
+            <Text className={styles.infoText}>
+              请先在"首页问答"中回答问题，或在"肤况自测"中选择变美目标，系统将根据您的诉求为您推荐合适的项目类别。
+            </Text>
           </View>
         )}
 

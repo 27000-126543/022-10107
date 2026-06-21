@@ -15,6 +15,7 @@ const HomePage: React.FC = () => {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string | string[]>>({});
   const [showFeedback, setShowFeedback] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
 
   const currentQuestion = questions[currentStep];
   const totalSteps = questions.length;
@@ -97,6 +98,7 @@ const HomePage: React.FC = () => {
     setSelectedAnswers({});
     setShowFeedback(false);
     setIsCompleted(false);
+    setHasStarted(false);
     dispatch({ type: 'RESET' });
   };
 
@@ -166,7 +168,7 @@ const HomePage: React.FC = () => {
     );
   }
 
-  if (currentStep === 0 && !showFeedback && Object.keys(selectedAnswers).length === 0) {
+  if (!hasStarted) {
     return (
       <View className={styles.page}>
         <View className={styles.header}>
@@ -212,7 +214,7 @@ const HomePage: React.FC = () => {
         <View className={styles.bottomBar}>
           <Button
             className={styles.btnPrimary}
-            onClick={() => setCurrentStep(0)}
+            onClick={() => setHasStarted(true)}
           >
             开始填写 →
           </Button>

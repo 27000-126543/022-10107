@@ -128,7 +128,7 @@ const SummaryPage: React.FC = () => {
             <Text className={styles.summaryLabel}>痘痘情况</Text>
             <Text className={styles.summaryValue}>
               {state.skinCondition.hasAcne
-                ? `有 (${state.skinCondition.acneLevel === 'mild' ? '轻度' : state.skinCondition.acneLevel === 'moderate' ? '中度' : '重度'})`
+                ? `有 (${state.skinCondition.acneLevel === 'mild' ? '轻度' : state.skinCondition.acneLevel === 'moderate' ? '中度' : state.skinCondition.acneLevel === 'severe' ? '重度' : '未选择程度'})`
                 : '无'}
             </Text>
           </View>
