@@ -1,0 +1,91 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  width: 100%;
+}
+
+.label {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+  margin-bottom: $spacing-md;
+  display: block;
+}
+
+.hint {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-md;
+  line-height: $line-height-normal;
+}
+
+.photoList {
+  display: flex;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+}
+
+.photoItem {
+  width: 200rpx;
+  height: 260rpx;
+  position: relative;
+}
+
+.photoBox {
+  width: 100%;
+  height: 200rpx;
+  border: 2rpx dashed $color-border;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: $color-bg-page;
+  transition: all $transition-base;
+  overflow: hidden;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.photoPreview {
+  width: 100%;
+  height: 100%;
+  border-radius: $radius-md;
+}
+
+.plusIcon {
+  font-size: 48rpx;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-xs;
+}
+
+.uploadText {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.photoLabel {
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-top: $spacing-sm;
+  display: block;
+}
+
+.removeBtn {
+  position: absolute;
+  top: -12rpx;
+  right: -12rpx;
+  width: 48rpx;
+  height: 48rpx;
+  background-color: $color-error;
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  font-size: 28rpx;
+  z-index: 10;
+}
